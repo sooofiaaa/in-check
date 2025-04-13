@@ -1,0 +1,22 @@
+{
+  "name": "in-check",
+  "version": "1.0.0",
+  "description": "This project is a ChatGPT-wrapper that will be used to analyze ingredients in cosmetic products and provide personalized insights. For example, users can ask about specific ingredients, get recommendations based on their skin type (e.g., dry, sensitive, acne-prone), or check for potential allergens. The goal is to make it easier to navigate and understand cosmetic products and their ingredients based on individual needs. The GPT-wrapper utilizes the OpenAI API, and includes an intuitive graphical user interface.",
+  "main": "express.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@gits-15.sys.kth.se:sofhul/in-check.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^2.2.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0"
+  }
+}
