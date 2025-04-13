@@ -1,0 +1,7 @@
+# These files will not be pushed to GitHub, they will only exist locally
+
+# Ignore environment files
+.env
+
+
+# We can add more files and folders here later if needed
