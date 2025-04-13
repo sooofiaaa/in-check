@@ -1,0 +1,7 @@
+# Secrets...
+.env
+
+# Unnecessary space-takers
+node_modules/
+
+
