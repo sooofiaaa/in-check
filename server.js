@@ -4,10 +4,12 @@ const bodyParser = require('body-parser');
 require('dotenv').config(); 
 
 const { OpenAI } = require('openai'); // GPT-client
-
+const path = require('path');
 
 const app = express();
 const port = process.env.PORT || 3000;
+
+app.use(express.static(path.join(__dirname)));
 
 // GPT-client
 const openai = new OpenAI({
@@ -16,10 +18,6 @@ const openai = new OpenAI({
 
 app.use(cors());
 app.use(bodyParser.json());
-
-app.get('/', (req, res) => {
-    res.send('In-check server is up and running');
-});
 
 app.post('/analyze', async (req, res) => {
     const { content } = req.body;
