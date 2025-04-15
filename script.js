@@ -1,0 +1,30 @@
+// Handles user input, sends it to GPT through the backend, and displays the response in the user interface
+
+document.getElementById('send').addEventListener('click', async () => {
+    const input = document.getElementById('input').value;
+    const output = document.getElementById('output');
+
+     // Show loading message while waiting for the response
+    output.textContent = 'Analyzing...'; 
+
+    try {
+        // Send input to backend
+        const response = await fetch('/analyze', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ content: input }),
+        });
+    
+    // Get response and show it
+    const data = await response.json();                     
+    output.textContent = data.analysis || 'No response';
+    
+    } catch (error) {
+    // Show error message if something goes wrong
+        console.error('Error:', error);                        
+        output.textContent = 'Something went wrong. Please try again.'; 
+  }
+});
+    
