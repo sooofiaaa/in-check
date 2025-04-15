@@ -3,7 +3,7 @@
 // depending on how we structure the GPT integration and the frontend-related files.
 
 // Start the Express server 
-require('./server/server');
+require('./server');
 
 // Startup confirmation – can be removed later
 console.log('✅ In-check backend started');
