@@ -20,7 +20,8 @@ app.use(cors());
 app.use(bodyParser.json());
 
 app.post('/analyze', async (req, res) => {
-    const { content } = req.body;
+    const { content, category } = req.body;
+    console.log("req.body:", req.body);
 
     if (!content) {
         return res.status(400).json({ error: 'no ingredient list received' });
@@ -31,7 +32,7 @@ app.post('/analyze', async (req, res) => {
         model: 'gpt-4', 
         messages: [
             { role: 'system', content: 'you are an expert on ingredients in cosmetic products, and what fits what types of skin and what is toxic or allergenic.' },
-            { role: 'user', content: `Analyze following content:\n${content}` }
+            { role: 'user', content: `Analyze this ${category} with this content:\n${content}` }
         ]
         });
 

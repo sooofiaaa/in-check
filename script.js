@@ -1,7 +1,8 @@
 // Handles user input, sends it to GPT through the backend, and displays the response in the user interface
 
 document.getElementById('send').addEventListener('click', async () => {
-    const input = document.getElementById('input').value;
+    const content = document.getElementById('input').value;
+    const category = document.getElementById('val').value;
     const output = document.getElementById('output');
 
      // Show loading message while waiting for the response
@@ -14,7 +15,8 @@ document.getElementById('send').addEventListener('click', async () => {
           headers: {
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ content: input }),
+          body: JSON.stringify({ content, category })
+
         });
     
     // Get response and show it
@@ -28,3 +30,4 @@ document.getElementById('send').addEventListener('click', async () => {
   }
 });
     
+
