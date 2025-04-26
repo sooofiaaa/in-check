@@ -2,6 +2,7 @@
 
 document.getElementById('send').addEventListener('click', async () => {
     const content = document.getElementById('input').value;
+    const productName = document.getElementById('productName').value;
     const category = document.getElementById('val').value;
     const output = document.getElementById('output');
 
