@@ -33,6 +33,7 @@ document.getElementById('send').addEventListener('click', async () => {
 
     const analyzedResponse = new ResponseAnalyser(data.analysis);
     history.addProduct(productName, analyzedResponse.getRating());
+    console.log(history.getHistory())
 
     output.textContent = data.analysis || 'No response';
     

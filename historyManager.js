@@ -6,7 +6,6 @@ export class HistoryManager {
 
     addProduct(productName, rating){
         this.list.push({productName, rating})
-        console.log(productName + rating)
     }
 
     getHistory(){
