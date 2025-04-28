@@ -1,83 +1,130 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 /* Basic reset and font */
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f6f6f6;
-    margin: 0;
-    padding: 40px;
+    font-family: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: #eaf4fc;
+    height: 100vh;
     display: flex;
     justify-content: center;
+    align-items: center;
   }
   
-  /* Container for the whole UI */
-  .container {
-    background-color: #fff;
-    padding: 30px;
-    border-radius: 10px;
-    width: 100%;
-    max-width: 600px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  }
-  
-  /* Headline */
-  h1 {
-    margin-top: 0;
-    text-align: center;
-    font-size: 28px;
-  }
-  .textarea {
-    padding: 10px;
-    font-size: 16px;
-    border: 1px solid #ccc;
-  }
-  
-  .small {
-    width: 50%;
-    height: 10px;
-  }
-  
-  .large {
-    width: 100%;
-    height: 120px;
-  }
+/* Main container flex */
+.container {
+  display: flex;
+  width: 90%;
+  max-width: 1200px;
+  height: 90vh;
+  background-color: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
 
+/* Left Panel - Analyze Area */
+.left-panel {
+  flex: 2;
+  background-color: #f7fbff;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+}
 
-  /* Button */
-  button {
-    padding: 10px 20px;
-    font-size: 16px;
-    background-color: #3c82f6;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-  }
-  
-  /* Button hover effect */
-  button:hover {
-    background-color: #2563eb;
-  }
-  
-  /* Output box */
-  .output {
-    margin-top: 20px;
-    padding: 15px;
-    background-color: #f1f5f9;
-    border-radius: 5px;
-    min-height: 60px;
-    white-space: pre-wrap;
-  }
-  
-  select {
-    padding: 10px;
-    font-size: 16px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    appearance: none;
-    background-color: #f9f9f9;
-  }
+.left-panel h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: #1e3a8a;
+}
 
-  select:focus {
-    border-color: #888;
-    outline: none;
-  }
+.left-panel label {
+  font-size: 16px;
+  color: #1e3a8a;
+  margin-top: 20px;
+  margin-bottom: 6px;
+}
 
+/* Form fields: input, select, textarea */
+.form-field {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 16px;
+  font-family: inherit;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background-color: #f0f8ff;
+}
+
+.textarea-large {
+  min-height: 80px; /* Start höjd, lite högre än en input */
+  max-height: 150px; /* Maxhöjd när man skriver */
+  resize: none;
+  overflow-y: auto;
+  transition: height 0.2s ease;
+}
+
+/* Button */
+#analyzeButton {
+  background-color: #3b82f6; 
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: background-color 0.3s ease;
+}
+
+#analyzeButton:hover {
+  background-color: #2563eb;;
+}
+
+/* Output */
+.output {
+  margin-top: 20px;
+  background-color: #dbeafe; 
+  padding: 20px;
+  border-radius: 12px;
+  min-height: 1500px;
+  max-height: 300px;
+  overflow-y: auto;
+  font-size: 16px;
+  color: #1e3a8a; /* Samma mörkblå textfärg som titlar */
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.05); /* Lite djupkänsla */
+}
+
+/* Right Panel - History */
+.right-panel {
+  flex: 1;
+  background-color: #f0f8ff;
+  padding: 30px;
+  border-left: 2px solid #e0e7ff;
+  overflow-y: auto;
+}
+
+.right-panel h2 {
+  font-size: 24px;
+  color: #1e3a8a;
+  margin-bottom: 20px;
+}
+
+/* History items (för framtiden) */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Nice look for each history item */
+.history-item {
+  background-color: #dbeafe;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 14px;
+}

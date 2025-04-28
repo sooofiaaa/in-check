@@ -1,9 +1,22 @@
 // Handles user input, sends it to GPT through the backend, and displays the response in the user interface
 
-document.getElementById('send').addEventListener('click', async () => {
-    const content = document.getElementById('input').value;
+const ingredientsField = document.getElementById('ingredients');
+
+// Auto-grow the Ingredients textarea while typing
+ingredientsField.addEventListener('input', () => {
+    ingredientsField.style.height = 'auto';
+    ingredientsField.style.height = Math.min(ingredientsField.scrollHeight) + 'px';
+});
+
+// Function to reset Ingredients textarea height
+function resetIngredientsField() {
+    ingredientsField.style.height = '80px';
+}
+
+document.getElementById('analyzeButton').addEventListener('click', async () => {
+    const content = document.getElementById('ingredients').value;
     const productName = document.getElementById('productName').value;
-    const category = document.getElementById('val').value;
+    const category = document.getElementById('productType').value;
     const output = document.getElementById('output');
 
      // Show loading message while waiting for the response
@@ -23,6 +36,8 @@ document.getElementById('send').addEventListener('click', async () => {
     // Get response and show it
     const data = await response.json();                     
     output.textContent = data.analysis || 'No response';
+
+    resetIngredientsField();
     
     } catch (error) {
     // Show error message if something goes wrong

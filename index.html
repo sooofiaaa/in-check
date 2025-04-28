@@ -6,30 +6,40 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+
     <div class="container">
-        <h1>In-check test</h1>
+      
+      <div class="left-panel">
+        <h1>In-check</h1>
 
-        <label for="productName">Enter ingredients:</label>
-        <textarea class="textarea small" id="productName" placeholder="Enter name of product..."></textarea><br>
+        <label for="productName">Product name</label>
+        <input type="text" id="productName" class="form-field" placeholder="Enter product name..." />
 
+        <label for="productType">Product type</label>
+        <select id="productType" class="form-field">
+          <option value="">Select product type...</option>
+          <option value="mascara">Mascara</option>
+          <option value="eyeliner">Eyeliner</option>
+          <option value="moisturizer">Moisturizer</option>
+          <option value="foundation">Foundation</option>
+          <option value="concealer">Concealer</option>
+        </select>
 
-        <label for="val">type of product:</label>
-        <select id="val" name="val">
-          <option value="mascara">mascara</option>
-          <option value="eyeliner">eyeliner</option>
-          <option value="moisturizer">moisturizer</option>
-          <option value="foundation">foundation</option>
-          <option value="concealer">concealer</option>
-        </select><br>
-        
-        <label for="input">Enter ingredients:</label>
-        <textarea class="textarea large" id="input" placeholder="Enter ingredients..."></textarea>
-    
-        <button id="send">Analyze</button>
-    
+        <label for="ingredients">Ingredients</label>
+        <textarea id="ingredients" class="form-field textarea-large" placeholder="Enter ingredients..."></textarea>
+
+        <button id="analyzeButton">Analyze</button>
+
         <div id="output" class="output"></div>
       </div>
-    
-      <script src="script.js"></script>
-    </body>
-    </html>
+
+      <div class="right-panel">
+        <h2>History</h2>
+        <div id="history" class="history-list">
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
