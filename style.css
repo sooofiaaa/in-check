@@ -1,32 +1,43 @@
+/* 
+  Styles layout, form fields, output box, and history panel.
+*/
+
+/* Reset margins, paddings and box-sizing */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* Basic reset and font */
+/* Sets font and background for the entire page */
 body {
-    font-family: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    background-color: #eaf4fc;
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
+  font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background-image: repeating-linear-gradient(
+    180deg,
+    hsl(260, 80%, 92%) 0%,
+    hsl(160, 60%, 88%) 50%,
+    hsl(260, 80%, 92%) 100%
+  );
+  background-size: 100% 900px;
+  background-repeat: repeat;
+  margin: 0;
+  padding: 40px 0;
+}
   
-/* Main container flex */
+/* Main container for left and right panels */
 .container {
   display: flex;
+  flex-wrap: wrap; 
   width: 90%;
   max-width: 1200px;
-  height: 90vh;
   background-color: #ffffff;
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  margin: 0 auto; 
 }
 
-/* Left Panel - Analyze Area */
+/* Left panel: input fields and output */
 .left-panel {
   flex: 2;
   background-color: #f7fbff;
@@ -35,93 +46,145 @@ body {
   flex-direction: column;
 }
 
+/* In-check title in left column */
 .left-panel h1 {
   font-size: 32px;
   margin-bottom: 10px;
-  color: #1e3a8a;
+  color: #111827;
+
 }
 
+/* Labels for the form fields */
 .left-panel label {
   font-size: 16px;
-  color: #1e3a8a;
-  margin-top: 20px;
+  color: #111827;
+  font-weight: 500;
+  margin-top: 10px;
   margin-bottom: 6px;
 }
 
-/* Form fields: input, select, textarea */
+/* Style for all form fields */
 .form-field {
   width: 100%;
   padding: 14px 16px;
   font-size: 16px;
   font-family: inherit;
-  margin-bottom: 8px;
-  border-radius: 8px;
+  margin-bottom: 1px;
+  border-radius: 12px;
   border: 1px solid #cbd5e1;
-  background-color: #f0f8ff;
+  background-color: hsla(168, 60%, 90%, 0.5); 
+  color: #111827;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  box-sizing: border-box;
+  backdrop-filter: blur(2px); 
 }
 
-.textarea-large {
-  min-height: 80px; /* Start höjd, lite högre än en input */
-  max-height: 150px; /* Maxhöjd när man skriver */
+/* Special style for the select dropdown field and arrow */
+select.form-field {
+  background-image: url("data:image/svg+xml,%3Csvg fill='none' stroke='%23999999' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+  padding-right: 2.5rem; 
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* Highlight input fields on focus */
+.form-field:focus {
+  outline: none;
+  border: 1px solid hsl(260, 80%, 80%); 
+  box-shadow: 0 0 0 2px hsla(260, 80%, 70%, 0.25); 
+}
+
+/* Style for ingredients input form-field*/
+.ingredients-input {
+  min-height: 80px; 
+  max-height: 150px; 
   resize: none;
   overflow-y: auto;
   transition: height 0.2s ease;
 }
 
-/* Button */
+/* Placeholder text style */
+::placeholder {
+  color: #9ca3af; 
+  font-weight: 400; 
+  opacity: 1; 
+}
+
+/* Analyze button style */
 #analyzeButton {
-  background-color: #3b82f6; 
-  color: white;
-  border: none;
-  padding: 14px;
-  border-radius: 12px;
-  font-size: 16px;
-  cursor: pointer;
-  margin-top: 20px;
-  transition: background-color 0.3s ease;
+  background: linear-gradient(135deg, hsl(260, 80%, 70%), hsl(160, 60%, 65%));
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: filter 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
+/* Hover and click effects for button */
 #analyzeButton:hover {
-  background-color: #2563eb;;
+  filter: brightness(1.08); 
+  transform: translateY(-1px); 
 }
 
-/* Output */
+#analyzeButton:active {
+  transform: translateY(1px);
+  filter: brightness(0.96);
+}
+
+/* Make sure output box has space even before text is shown */
+.output:empty {
+  min-height: 80px;
+}
+
+/* Output box for analysis result */
 .output {
   margin-top: 20px;
-  background-color: #dbeafe; 
+  background-color: hsla(260, 80%, 90%, 0.7); 
   padding: 20px;
   border-radius: 12px;
-  min-height: 1500px;
-  max-height: 300px;
-  overflow-y: auto;
   font-size: 16px;
-  color: #1e3a8a; /* Samma mörkblå textfärg som titlar */
-  box-shadow: inset 0 2px 6px rgba(0,0,0,0.05); /* Lite djupkänsla */
+  color: #111827;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+  width: 100%;
+  backdrop-filter: blur(3px); 
 }
 
-/* Right Panel - History */
+/* Right panel: history list */
 .right-panel {
   flex: 1;
-  background-color: #f0f8ff;
+  background-color: #f7fbff;
   padding: 30px;
-  border-left: 2px solid #e0e7ff;
+  border-left: 2px solid hsl(260, 80%, 94%);
   overflow-y: auto;
 }
 
+/* History title in right panel */
 .right-panel h2 {
   font-size: 24px;
-  color: #1e3a8a;
+  color: #111827;
   margin-bottom: 20px;
 }
 
-/* History items (för framtiden) */
+/* Layout for history list */
 .history-list {
   display: flex;
   flex-direction: column;
   gap: 15px;
 }
 
-/* Nice look for each history item */
+/* Single history item style */
 .history-item {
   background-color: #dbeafe;
   padding: 12px;
