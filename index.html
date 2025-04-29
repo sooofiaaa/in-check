@@ -14,26 +14,31 @@
         <h1>In-check</h1>
 
         <label for="productName">Product Name</label>
-        <input type="text" id="productName" class="form-field" placeholder="Enter product name..." />
+        <input type="text" id="productName" class="form-field" placeholder="e.g. The Ordinary Niacinamide 10% Serum" />
 
         <label for="productType">Product Type</label>
         <select id="productType" class="form-field">
-          <option value="">Select product type</option>
-          <option value="mascara">Mascara</option>
-          <option value="eyeliner">Eyeliner</option>
-          <option value="moisturizer">Moisturizer</option>
-          <option value="foundation">Foundation</option>
-          <option value="concealer">Concealer</option>
+          <option value="">Select a category</option>
+          <option value="skincare">Skincare - Creams, serums, and masks</option>
+          <option value="face">Face Products - Foundation, concealer, and powder</option>
+          <option value="lip">Lip Products - Lipstick, gloss, and balm</option>
+          <option value="eye">Eye Products - Mascara, liner, and shadow</option>
+          <option value="hair">Hair Care - Shampoo, conditioner, and styling</option>
+          <option value="body">Body Care - Lotions, scrubs, and washes</option>
+          <option value="fragrance">Fragrance - Perfumes and colognes</option>
+          <option value="nails">Nail Products - Polish, remover, and treatments</option>
+          <option value="other">Other - All other cosmetic products</option>
         </select>
 
         <label for="ingredients">Ingredients List</label>
-        <textarea id="ingredients" class="form-field ingredients-input" placeholder="Enter ingredients..."></textarea>
+        <textarea id="ingredients" class="form-field ingredients-input" placeholder="Paste full ingredients list here (e.g. Aqua, Glycerin, Niacinamide...)"></textarea>
 
         <button id="analyzeButton">Analyze Ingredients</button>
 
         <div id="output" class="output"></div>
       </div>
 
+      <!-- Add the history feature below! -->
       <div class="right-panel">
         <h2>History</h2>
         <div id="history" class="history-list">
