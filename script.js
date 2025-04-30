@@ -17,6 +17,7 @@ document.getElementById('analyzeButton').addEventListener('click', async () => {
     const productName = document.getElementById('productName').value;
     const category = document.getElementById('productType').value;
     const output = document.getElementById('output');
+    
 
      // Show loading message while waiting for the response
     output.textContent = 'Analyzing...'; 
@@ -31,7 +32,7 @@ document.getElementById('analyzeButton').addEventListener('click', async () => {
           body: JSON.stringify({ content, category })
 
         });
-    
+
     // Get analysis result and show it
     const data = await response.json();
     
