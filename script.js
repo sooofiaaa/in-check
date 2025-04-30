@@ -1,18 +1,14 @@
-// Handles user input, sends it to GPT through the backend, and displays the response in the user interface
+/*
+  This file handles all UI interactions:
+  - Sends ingredient data and selected category to the backend for analysis
+  - Displays the analysis result
+  - Manages the custom category dropdown
+  - Grows/shrinks the textarea
+*/
 
 const ingredientsField = document.getElementById('ingredients');
 
-// Auto-grow the Ingredients textarea while typing
-ingredientsField.addEventListener('input', () => {
-    ingredientsField.style.height = 'auto';
-    ingredientsField.style.height = Math.min(ingredientsField.scrollHeight) + 'px';
-});
-
-// Function to reset Ingredients textarea height
-function resetIngredientsField() {
-    ingredientsField.style.height = '80px';
-}
-
+// Handle Analyze button click
 document.getElementById('analyzeButton').addEventListener('click', async () => {
     const content = document.getElementById('ingredients').value;
     const productName = document.getElementById('productName').value;
@@ -33,7 +29,7 @@ document.getElementById('analyzeButton').addEventListener('click', async () => {
 
         });
     
-    // Get response and show it
+    // Get analysis result and show it
     const data = await response.json();                     
     output.textContent = data.analysis || 'No response';
 
@@ -45,5 +41,44 @@ document.getElementById('analyzeButton').addEventListener('click', async () => {
         output.textContent = 'Something went wrong. Please try again.'; 
   }
 });
-    
 
+// Dropdown toggle element and menu
+const toggle = document.getElementById('dropdown-toggle');
+const menu = document.getElementById('dropdown-menu');
+const hiddenInput = document.getElementById('productType');
+
+// Toggle dropdown visibility
+toggle.addEventListener('click', () => {
+  menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+});
+
+// Handle category selection
+menu.querySelectorAll('li').forEach((item) => {
+  item.addEventListener('click', () => {
+    const value = item.getAttribute('data-value');
+    const label = item.querySelector('strong').textContent;
+
+    hiddenInput.value = value;
+    toggle.textContent = label;
+    toggle.style.color = '#111827';
+    menu.style.display = 'none';
+  });
+});
+
+// Hide dropdown when clicking outside
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.dropdown')) {
+    menu.style.display = 'none';
+  }
+});
+
+// Auto-grow the ingredients text field while typing
+ingredientsField.addEventListener('input', () => {
+  ingredientsField.style.height = 'auto';
+  ingredientsField.style.height = Math.min(ingredientsField.scrollHeight) + 'px';
+});
+
+// Reset ingredients text field height
+function resetIngredientsField() {
+  ingredientsField.style.height = '80px';
+}
