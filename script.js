@@ -5,8 +5,11 @@
   - Manages the custom category dropdown
   - Grows/shrinks the textarea
 */
+import { HistoryManager } from "./HistoryManager.js";
+import { ResponseAnalyser } from "./responseAnalyzer.js";
 
 const ingredientsField = document.getElementById('ingredients');
+const history = new HistoryManager();
 
 // Handle Analyze button click
 document.getElementById('analyzeButton').addEventListener('click', async () => {
@@ -30,7 +33,12 @@ document.getElementById('analyzeButton').addEventListener('click', async () => {
         });
     
     // Get analysis result and show it
-    const data = await response.json();                     
+    const data = await response.json();
+    
+    const analyzedResponse = new ResponseAnalyser(data.analysis);
+    history.addProduct(productName, analyzedResponse.getRating());
+    console.log(history.getHistory())
+    
     output.textContent = data.analysis || 'No response';
 
     resetIngredientsField();
