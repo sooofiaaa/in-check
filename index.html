@@ -1,34 +1,67 @@
+<!-- 
+  This file defines the UI. It includes the product input form, category dropdown, 
+  ingredients input field, analyze button, and space for showing analysis output and history.
+-->
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <title>In-check - Analyze Ingredients</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+
+    <!-- Main layout container -->
     <div class="container">
-        <h1>In-check test</h1>
+      
+      <!-- Left panel: form and analysis result -->
+      <div class="left-panel">
+        <h1>In-check</h1>
 
-        <label for="productName">Enter ingredients:</label>
-        <textarea class="textarea small" id="productName" placeholder="Enter name of product..."></textarea><br>
+        <!-- Product name input -->
+        <label for="productName">Product Name</label>
+        <input type="text" id="productName" class="form-field" placeholder="e.g. The Ordinary Niacinamide 10% Serum" />
 
+        <!-- Product type dropdown -->
+        <label for="productType">Product Type</label>
+        <div class="dropdown">
+          <div id="dropdown-toggle" class="dropdown-toggle" tabindex="0">Select a category</div>
+          <ul class="dropdown-menu" id="dropdown-menu">
+            <li data-value="skincare"><strong>Skincare</strong> <span>– Creams, serums, and masks</span></li>
+            <li data-value="body"><strong>Body Care</strong> <span>– Lotions, scrubs, and washes</span></li>
+            <li data-value="lip"><strong>Lip Products</strong> <span>– Lipstick, gloss, and balm</span></li>
+            <li data-value="eye"><strong>Eye Products</strong> <span>– Mascara, liner, and shadow</span></li>
+            <li data-value="face"><strong>Face Makeup</strong> <span>– Foundation, concealer, and bronzer</span></li>
+            <li data-value="hair"><strong>Hair Care</strong> <span>– Shampoo, conditioner, and styling</span></li>
+            <li data-value="fragrance"><strong>Fragrance</strong> <span>– Perfumes and colognes</span></li>
+            <li data-value="nails"><strong>Nail Products</strong> <span>– Polish, remover, and treatments</span></li>
+            <li data-value="other"><strong>Other</strong> <span>– All other cosmetic products</span></li>
+          </ul>
+          <input type="hidden" id="productType" />
+        </div>
 
-        <label for="val">type of product:</label>
-        <select id="val" name="val">
-          <option value="eye makeup">eye makeup</option>
-          <option value="lip makeup">lip makeup</option>
-          <option value="base makeup">base makeup</option>
-          <option value="skincare">skincare</option>
-        </select><br>
-        
-        <label for="input">Enter ingredients:</label>
-        <textarea class="textarea large" id="input" placeholder="Enter ingredients..."></textarea>
-    
-        <button id="send">Analyze</button>
-    
+        <!-- Ingredients input -->
+        <label for="ingredients">Ingredients List</label>
+        <textarea id="ingredients" class="form-field ingredients-input" placeholder="Paste full ingredients list here (e.g. Aqua, Glycerin, Niacinamide...)"></textarea>
+
+        <!-- Analyze button -->
+        <button id="analyzeButton">Analyze Ingredients</button>
+
+        <!-- Text field where analysis result will be shown -->
         <div id="output" class="output"></div>
       </div>
-    
-      <script type="module" src="script.js"></script>
-    </body>
-    </html>
+
+      <!-- Right panel: prepared space for history feature -->
+      <div class="right-panel">
+        <h2>History</h2>
+        <div id="history" class="history-list">
+        </div>
+      </div>
+    </div>
+
+    <!-- JS logic for analyze and dropdown -->
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
