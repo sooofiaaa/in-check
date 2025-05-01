@@ -5,7 +5,7 @@
   - Manages the custom category dropdown
   - Grows/shrinks the textarea
 */
-import { HistoryManager } from "./HistoryManager.js";
+import { HistoryManager } from "./historyManager.js";
 import { ResponseAnalyser } from "./responseAnalyzer.js";
 
 const ingredientsField = document.getElementById('ingredients');
