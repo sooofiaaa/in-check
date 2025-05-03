@@ -93,16 +93,15 @@ function resetIngredientsField() {
   ingredientsField.style.height = '80px';
 }
 
-function addToHistoryList(){
+function addToHistoryList() {
   const list = document.getElementById("history");
-  const newItem = document.createElement("history-item");
+  const newItem = document.createElement("div");
+  newItem.className = "history-item";
 
- 
   const name = history.getLatestProductName();
   const rating = history.getLatestProductRating();
 
-  newItem.textContent = `Product: ${name} Toxicity: ${rating.toxicity} Allergenic: ${rating.allergens} Acne: ${rating.acneCausing}`;
+  newItem.innerHTML = `<strong>${name}</strong><br>Toxicity: ${rating.toxicity} Allergenic: ${rating.allergens} Acne causing: ${rating.acneCausing}`;
 
-  
   list.insertBefore(newItem, list.firstChild);
 }
