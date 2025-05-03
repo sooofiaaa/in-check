@@ -39,6 +39,7 @@ document.getElementById('analyzeButton').addEventListener('click', async () => {
     const analyzedResponse = new ResponseAnalyser(data.analysis);
     history.addProduct(productName, analyzedResponse.getRating());
     console.log(history.getHistory())
+    addToHistoryList();
     
     output.textContent = data.analysis || 'No response';
 
@@ -90,4 +91,17 @@ ingredientsField.addEventListener('input', () => {
 // Reset ingredients text field height
 function resetIngredientsField() {
   ingredientsField.style.height = '80px';
+}
+
+function addToHistoryList() {
+  const list = document.getElementById("history");
+  const newItem = document.createElement("div");
+  newItem.className = "history-item";
+
+  const name = history.getLatestProductName();
+  const rating = history.getLatestProductRating();
+
+  newItem.innerHTML = `<strong>${name}</strong><br>Toxicity: ${rating.toxicity} Allergenic: ${rating.allergens} Acne causing: ${rating.acneCausing}`;
+
+  list.insertBefore(newItem, list.firstChild);
 }
