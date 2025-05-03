@@ -133,6 +133,32 @@ body {
   filter: brightness(0.96);
 }
 
+/* Disable analyze button while loading */
+.analyzing {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* Spinner inside the button */
+.analyzing::after {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-left: 10px;
+  border: 2px solid white;
+  border-top: 2px solid transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* Make sure output box has space even before text is shown */
 .output:empty {
   min-height: 80px;
