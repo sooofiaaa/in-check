@@ -227,6 +227,7 @@ body {
 /* Show the restart icon in reset mode */
 #analyzeButton.reset .restart-icon {
   display: inline;
+}
 
 /* Spinner inside the button */
 .analyzing::after {
