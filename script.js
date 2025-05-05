@@ -6,7 +6,7 @@
   - Grows/shrinks the textarea
 */
 import { HistoryManager } from "./historyManager.js";
-import { ResponseAnalyser } from "./responseAnalyzer.js";
+import { ResponseFormatter } from "./responseFormatter.js";
 
 const ingredientsField = document.getElementById('ingredients');
 const history = new HistoryManager();
@@ -48,12 +48,19 @@ analyzeButton.addEventListener('click', async () => {
 
     // Get analysis result and show it
     const data = await response.json();
-    const analyzedResponse = new ResponseAnalyser(data.analysis);
-    history.addProduct(productName, analyzedResponse.getRating());
-    console.log(history.getHistory())
-    addToHistoryList();
+
+    console.log(data.analysis)
+    const responseData = JSON.parse(data.analysis);
+
+    const formattedData= new ResponseFormatter(responseData);
+  
+    //const analyzedResponse = new ResponseAnalyser(data.analysis);
+   history.addProduct(productName, responseData.getRating());
+    //console.log(history.getHistory())
+    //addToHistoryList();
     
-    output.textContent = data.analysis || 'No response';
+    output.innerHTML = formattedData.toHTML();
+    //output.textContent = data.analysis || 'No response';
 
     analysisCompleted = true;
     analyzeButton.disabled = false;
