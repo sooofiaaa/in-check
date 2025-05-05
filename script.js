@@ -10,19 +10,31 @@ import { ResponseAnalyser } from "./responseAnalyzer.js";
 
 const ingredientsField = document.getElementById('ingredients');
 const history = new HistoryManager();
+const analyzeButton = document.getElementById('analyzeButton');
+const buttonText = document.getElementById('analyzeButtonText');
+const restartIcon = document.getElementById('restartIcon');
+
+
+let analysisCompleted = false;
 
 // Handle analyze button click
-const analyzeButton = document.getElementById('analyzeButton');
-
 analyzeButton.addEventListener('click', async () => {
+  if (analysisCompleted) {
+    resetForm();
+    return;
+  }
+
   const content = ingredientsField.value;
   const productName = document.getElementById('productName').value;
   const category = document.getElementById('productType').value;
   const output = document.getElementById('output');
     
   // Show loading message while waiting for the response
-  analyzeButton.textContent = 'Analyzing Ingredients...';
+  analyzeButton.disabled = true;
   analyzeButton.classList.add('analyzing');
+  buttonText.textContent = 'Analyzing Ingredients...';
+  restartIcon.style.display = 'none';
+
 
   try {
     // Send input to backend
@@ -36,13 +48,19 @@ analyzeButton.addEventListener('click', async () => {
 
     // Get analysis result and show it
     const data = await response.json();
-    
     const analyzedResponse = new ResponseAnalyser(data.analysis);
     history.addProduct(productName, analyzedResponse.getRating());
     console.log(history.getHistory())
     addToHistoryList();
     
     output.textContent = data.analysis || 'No response';
+
+    analysisCompleted = true;
+    analyzeButton.disabled = false;
+    analyzeButton.classList.remove('analyzing');
+    analyzeButton.classList.add('reset');
+    buttonText.textContent = 'Analyze Another Product';
+    restartIcon.style.display = 'inline-block';
 
     resetIngredientsField();
     
@@ -52,10 +70,32 @@ analyzeButton.addEventListener('click', async () => {
       output.textContent = 'Something went wrong. Please try again.'; 
     } finally {
       // Reset button
-      analyzeButton.textContent = 'Analyze Ingredients';
+      analyzeButton.disabled = false;
       analyzeButton.classList.remove('analyzing');
+      buttonText.textContent = 'Analyze Ingredients';
+      restartIcon.style.display = 'none';
     }
 });
+
+function resetForm() {
+  document.getElementById('productName').value = '';
+  document.getElementById('productType').value = '';
+  ingredientsField.value = '';
+  document.getElementById('output').textContent = '';
+  ingredientsField.style.height = '80px';
+
+  const toggle = document.getElementById('dropdown-toggle');
+  if (toggle) {
+    toggle.textContent = 'Select a category';
+    toggle.style.color = '#9ca3af';
+  }
+
+  analysisCompleted = false;
+  analyzeButton.classList.remove('reset');
+  buttonText.textContent = 'Analyze Ingredients';
+  restartIcon.style.display = 'none';
+  analyzeButton.disabled = false;
+}
 
 // Dropdown toggle element and menu
 const toggle = document.getElementById('dropdown-toggle');

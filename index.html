@@ -47,7 +47,11 @@
         <textarea id="ingredients" class="form-field ingredients-input" placeholder="Paste full ingredients list here (e.g. Aqua, Glycerin, Niacinamide...)"></textarea>
 
         <!-- Analyze button -->
-        <button id="analyzeButton">Analyze Ingredients</button>
+        <button id="analyzeButton">
+          <svg id="restartIcon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="restart-icon" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span id="analyzeButtonText">Analyze Ingredients</span>
+        </button>
+        
 
         <!-- Text field where analysis result will be shown -->
         <div id="output" class="output"></div>
