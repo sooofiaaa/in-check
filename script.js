@@ -14,6 +14,7 @@ const analyzeButton = document.getElementById('analyzeButton');
 const buttonText = document.getElementById('analyzeButtonText');
 const restartIcon = document.getElementById('restartIcon');
 
+
 let analysisCompleted = false;
 
 // Handle analyze button click
@@ -33,6 +34,7 @@ analyzeButton.addEventListener('click', async () => {
   analyzeButton.classList.add('analyzing');
   buttonText.textContent = 'Analyzing Ingredients...';
   restartIcon.style.display = 'none';
+
 
   try {
     // Send input to backend
@@ -66,6 +68,8 @@ analyzeButton.addEventListener('click', async () => {
       // Show error message if something goes wrong
       console.error('Error:', error);                        
       output.textContent = 'Something went wrong. Please try again.'; 
+    } finally {
+      // Reset button
       analyzeButton.disabled = false;
       analyzeButton.classList.remove('analyzing');
       buttonText.textContent = 'Analyze Ingredients';

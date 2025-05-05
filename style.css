@@ -215,6 +215,7 @@ body {
   opacity: 0.7;
 }
 
+
 /* Style for the restart icon */
 .restart-icon {
   display: none;
@@ -226,6 +227,26 @@ body {
 /* Show the restart icon in reset mode */
 #analyzeButton.reset .restart-icon {
   display: inline;
+
+/* Spinner inside the button */
+.analyzing::after {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-left: 10px;
+  border: 2px solid white;
+  border-top: 2px solid transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+
 }
 
 /* Make sure output box has space even before text is shown */
