@@ -11,27 +11,28 @@ import { ResponseAnalyser } from "./responseAnalyzer.js";
 const ingredientsField = document.getElementById('ingredients');
 const history = new HistoryManager();
 
-// Handle Analyze button click
-document.getElementById('analyzeButton').addEventListener('click', async () => {
-    const content = document.getElementById('ingredients').value;
-    const productName = document.getElementById('productName').value;
-    const category = document.getElementById('productType').value;
-    const output = document.getElementById('output');
+// Handle analyze button click
+const analyzeButton = document.getElementById('analyzeButton');
+
+analyzeButton.addEventListener('click', async () => {
+  const content = ingredientsField.value;
+  const productName = document.getElementById('productName').value;
+  const category = document.getElementById('productType').value;
+  const output = document.getElementById('output');
     
+  // Show loading message while waiting for the response
+  analyzeButton.textContent = 'Analyzing Ingredients...';
+  analyzeButton.classList.add('analyzing');
 
-     // Show loading message while waiting for the response
-    output.textContent = 'Analyzing...'; 
-
-    try {
-        // Send input to backend
-        const response = await fetch('/analyze', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ content, category })
-
-        });
+  try {
+    // Send input to backend
+    const response = await fetch('/analyze', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ content, category })
+    });
 
     // Get analysis result and show it
     const data = await response.json();
@@ -46,10 +47,14 @@ document.getElementById('analyzeButton').addEventListener('click', async () => {
     resetIngredientsField();
     
     } catch (error) {
-    // Show error message if something goes wrong
-        console.error('Error:', error);                        
-        output.textContent = 'Something went wrong. Please try again.'; 
-  }
+      // Show error message if something goes wrong
+      console.error('Error:', error);                        
+      output.textContent = 'Something went wrong. Please try again.'; 
+    } finally {
+      // Reset button
+      analyzeButton.textContent = 'Analyze Ingredients';
+      analyzeButton.classList.remove('analyzing');
+    }
 });
 
 // Dropdown toggle element and menu
