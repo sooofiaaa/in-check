@@ -23,6 +23,7 @@
         <!-- Product name input -->
         <label for="productName">Product Name</label>
         <input type="text" id="productName" class="form-field" placeholder="e.g. The Ordinary Niacinamide 10% Serum" />
+        <p id="productNameError" class="error-message"></p>
 
         <!-- Product type dropdown -->
         <label for="productType">Product Type</label>
@@ -41,10 +42,12 @@
           </ul>
           <input type="hidden" id="productType" />
         </div>
+        <p id="productTypeError" class="error-message"></p>
 
         <!-- Ingredients input -->
         <label for="ingredients">Ingredients List</label>
         <textarea id="ingredients" class="form-field ingredients-input" placeholder="Paste full ingredients list here (e.g. Aqua, Glycerin, Niacinamide...)"></textarea>
+        <p id="ingredientsError" class="error-message"></p>
 
         <!-- Analyze button -->
         <button id="analyzeButton">
