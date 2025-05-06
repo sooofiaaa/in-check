@@ -5,18 +5,17 @@
   - Manages the custom category dropdown
   - Grows/shrinks the textarea
 */
+import { Search } from "./search.js";
 
-import { HistoryManager } from "./historyManager.js";
-import { ResponseFormatter } from "./responseFormatter.js";
-
-const history = new HistoryManager();
 const ingredientsField = document.getElementById('ingredients');
+
 const analyzeButton = document.getElementById('analyzeButton');
 const buttonText = document.getElementById('analyzeButtonText');
 const restartIcon = document.getElementById('restartIcon');
 const toggle = document.getElementById('dropdown-toggle');
 const menu = document.getElementById('dropdown-menu');
 const hiddenInput = document.getElementById('productType');
+
 
 let analysisCompleted = false;
 
@@ -111,16 +110,10 @@ analyzeButton.addEventListener('click', async () => {
 
     console.log(data.analysis)
     const responseData = JSON.parse(data.analysis);
-
-    const formattedData= new ResponseFormatter(responseData);
-  
-    //const analyzedResponse = new ResponseAnalyser(data.analysis);
-   history.addProduct(productName, responseData.getRating());
-    //console.log(history.getHistory())
-    //addToHistoryList();
+    const newSearch = new Search(productName, category, content, responseData)
+    addToHistoryList(newSearch);
     
-    output.innerHTML = formattedData.toHTML();
-    //output.textContent = data.analysis || 'No response';
+    output.innerHTML = newSearch.responseToHTML() || 'No response';
 
     analysisCompleted = true;
     analyzeButton.disabled = false;
@@ -194,20 +187,49 @@ ingredientsField.addEventListener('input', () => {
   ingredientsField.style.height = Math.min(ingredientsField.scrollHeight) + 'px';
 });
 
+
 // Reset ingredients text field height
 function resetIngredientsField() {
   ingredientsField.style.height = '80px';
 }
 
-function addToHistoryList() {
+function addToHistoryList(search) {
   const list = document.getElementById("history");
-  const newItem = document.createElement("div");
+  const newItem = document.createElement("button");
   newItem.className = "history-item";
+  newItem.type = "button";
 
-  const name = history.getLatestProductName();
-  const rating = history.getLatestProductRating();
+  newItem.onclick = () => handleClick(search);
 
-  newItem.innerHTML = `<strong>${name}</strong><br>Toxicity: ${rating.toxicity} Allergenic: ${rating.allergens} Acne causing: ${rating.acneCausing}`;
+
+  newItem.innerHTML = search.summaryToHTML();
 
   list.insertBefore(newItem, list.firstChild);
 }
+
+function handleClick(search) {
+  const hiddenInput = document.getElementById('productType');
+  const dropdownToggle = document.getElementById('dropdown-toggle');
+  const dropdownItems = document.querySelectorAll('#dropdown-menu li');
+
+  hiddenInput.value = search.category;
+
+  const selectedItem = [...dropdownItems].find(
+    item => item.dataset.value === search.category
+  );
+
+  dropdownToggle.textContent = selectedItem.querySelector('strong').textContent;
+
+  dropdownItems.forEach(li => li.classList.remove('active'));
+  selectedItem.classList.add('active');
+
+  const ingredientsInput = document.getElementById('ingredients');
+  const productNameInput = document.getElementById('productName');
+  const output = document.getElementById('output');
+
+  if (ingredientsInput) ingredientsInput.value = search.input;
+  if (productNameInput) productNameInput.value = search.productName;
+  if (output) output.innerHTML = search.responseToHTML();
+  
+}
+
