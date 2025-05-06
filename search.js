@@ -1,0 +1,38 @@
+export class Search{
+constructor(productName, category, input, data){
+    this.productName = productName;
+    this.category = category;
+    this.input = input;
+    this.data = data;
+}
+
+summaryToHTML(){
+    return `
+    <strong>${this.productName}</strong><br>
+    <p>${this.data.summary.toxicity_rating}<br>
+    ${this.data.summary.acne_rating}<br>
+    ${this.data.summary.allergenic_rating}</p>
+    `;
+}
+
+responseToHTML(){
+    const ingHTML = this.data.ingredients.map(ing => `
+      <li>
+        <strong>${ing.name}</strong><br>
+        <em>${ing.notes}</em>
+      </li>
+    `).join('');
+
+    return `
+      <h2>Ingredient Analysis</h2>
+      <ul>${ingHTML}</ul>
+      <h3>Overall Ratings</h3>
+      <p>${this.data.summary.toxicity_rating}<br>
+      ${this.data.summary.acne_rating}<br>
+      ${this.data.summary.allergenic_rating}</p>
+    `;
+}
+}
+
+
+
