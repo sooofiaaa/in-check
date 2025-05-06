@@ -5,17 +5,56 @@
   - Manages the custom category dropdown
   - Grows/shrinks the textarea
 */
+
 import { HistoryManager } from "./historyManager.js";
 import { ResponseFormatter } from "./responseFormatter.js";
 
-const ingredientsField = document.getElementById('ingredients');
 const history = new HistoryManager();
+const ingredientsField = document.getElementById('ingredients');
 const analyzeButton = document.getElementById('analyzeButton');
 const buttonText = document.getElementById('analyzeButtonText');
 const restartIcon = document.getElementById('restartIcon');
-
+const toggle = document.getElementById('dropdown-toggle');
+const menu = document.getElementById('dropdown-menu');
+const hiddenInput = document.getElementById('productType');
 
 let analysisCompleted = false;
+
+// References to error message containers
+const productNameError = document.getElementById('productNameError');
+const productTypeError = document.getElementById('productTypeError');
+const ingredientsError = document.getElementById('ingredientsError');
+
+// Remove product name error as soon as user types
+document.getElementById('productName').addEventListener('input', () => {
+  if (document.getElementById('productName').value.trim()) {
+    productNameError.textContent = '';
+    productNameError.classList.remove('visible');
+  }
+});
+
+// Remove ingredients error as soon as user types
+ingredientsField.addEventListener('input', () => {
+  if (ingredientsField.value.trim()) {
+    ingredientsError.textContent = '';
+    ingredientsError.classList.remove('visible');
+  }
+});
+
+// Remove category error when a category is selected
+menu.querySelectorAll('li').forEach((item) => {
+  item.addEventListener('click', () => {
+    productTypeError.textContent = '';
+    productTypeError.classList.remove('visible');
+  });
+});
+
+// Clear all error messages
+function clearErrors() {
+  productNameError.textContent = '';
+  productTypeError.textContent = '';
+  ingredientsError.textContent = '';
+}
 
 // Handle analyze button click
 analyzeButton.addEventListener('click', async () => {
@@ -24,17 +63,38 @@ analyzeButton.addEventListener('click', async () => {
     return;
   }
 
-  const content = ingredientsField.value;
-  const productName = document.getElementById('productName').value;
+  const content = ingredientsField.value.trim();
+  const productName = document.getElementById('productName').value.trim();
   const category = document.getElementById('productType').value;
   const output = document.getElementById('output');
+
+  let hasError = false;
+
+  if (!productName) {
+    productNameError.textContent = 'Please enter a product name';
+    productNameError.classList.add('visible');
+    hasError = true;
+  }
+  
+  if (!category) {
+    productTypeError.textContent = 'Please select a product type';
+    productTypeError.classList.add('visible');
+    hasError = true;
+  }
+  
+  if (!content) {
+    ingredientsError.textContent = 'Please enter the ingredients list';
+    ingredientsError.classList.add('visible');
+    hasError = true;
+  }
+  
+  if (hasError) return;
     
   // Show loading message while waiting for the response
   analyzeButton.disabled = true;
   analyzeButton.classList.add('analyzing');
   buttonText.textContent = 'Analyzing Ingredients...';
   restartIcon.style.display = 'none';
-
 
   try {
     // Send input to backend
@@ -91,7 +151,6 @@ function resetForm() {
   document.getElementById('output').textContent = '';
   ingredientsField.style.height = '80px';
 
-  const toggle = document.getElementById('dropdown-toggle');
   if (toggle) {
     toggle.textContent = 'Select a category';
     toggle.style.color = '#9ca3af';
@@ -103,11 +162,6 @@ function resetForm() {
   restartIcon.style.display = 'none';
   analyzeButton.disabled = false;
 }
-
-// Dropdown toggle element and menu
-const toggle = document.getElementById('dropdown-toggle');
-const menu = document.getElementById('dropdown-menu');
-const hiddenInput = document.getElementById('productType');
 
 // Toggle dropdown visibility
 toggle.addEventListener('click', () => {

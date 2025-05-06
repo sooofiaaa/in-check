@@ -178,6 +178,22 @@ body {
   display: inline-block;
 }
 
+.error-message {
+  color: hsl(0, 60%, 50%);
+  font-size: 14px;
+  font-weight: 500;
+  min-height: 18px;
+  margin-top: 4px;
+  margin-bottom: 6px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  height: auto;
+}
+
+.error-message.visible {
+  opacity: 1;
+}
+
 /* Analyze button */
 #analyzeButton {
   background: linear-gradient(135deg, hsl(260, 80%, 70%), hsl(160, 60%, 65%));
@@ -214,7 +230,6 @@ body {
   pointer-events: none;
   opacity: 0.7;
 }
-
 
 /* Style for the restart icon */
 .restart-icon {
