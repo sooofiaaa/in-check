@@ -1,30 +1,34 @@
 /*
   This file handles all UI interactions:
-  - Sends ingredient data and selected category to the backend for analysis
-  - Displays the analysis result
+  - Sends input to the backend for analysis
+  - Shows the result and adds it to history
   - Manages the custom category dropdown
-  - Grows/shrinks the textarea
+  - Handles error messages
+  - Handles auto-expanding textarea
 */
+
 import { Search } from "./search.js";
 
-const ingredientsField = document.getElementById('ingredients');
-
+// Page elements
 const analyzeButton = document.getElementById('analyzeButton');
 const buttonText = document.getElementById('analyzeButtonText');
 const restartIcon = document.getElementById('restartIcon');
 const toggle = document.getElementById('dropdown-toggle');
 const menu = document.getElementById('dropdown-menu');
-const hiddenInput = document.getElementById('productType');
+const productNameInput = document.getElementById('productName');
+const productTypeInput = document.getElementById('productType');
+const ingredientsInput = document.getElementById('ingredients');
+const output = document.getElementById('output');
 
 
-let analysisCompleted = false;
-
-// References to error message containers
+// Error messages
 const productNameError = document.getElementById('productNameError');
 const productTypeError = document.getElementById('productTypeError');
 const ingredientsError = document.getElementById('ingredientsError');
 
-// Remove product name error as soon as user types
+let analysisCompleted = false;
+
+// Clear error messages on input
 document.getElementById('productName').addEventListener('input', () => {
   if (document.getElementById('productName').value.trim()) {
     productNameError.textContent = '';
@@ -32,15 +36,13 @@ document.getElementById('productName').addEventListener('input', () => {
   }
 });
 
-// Remove ingredients error as soon as user types
-ingredientsField.addEventListener('input', () => {
-  if (ingredientsField.value.trim()) {
+ingredientsInput.addEventListener('input', () => {
+  if (ingredientsInput.value.trim()) {
     ingredientsError.textContent = '';
     ingredientsError.classList.remove('visible');
   }
 });
 
-// Remove category error when a category is selected
 menu.querySelectorAll('li').forEach((item) => {
   item.addEventListener('click', () => {
     productTypeError.textContent = '';
@@ -62,10 +64,9 @@ analyzeButton.addEventListener('click', async () => {
     return;
   }
 
-  const content = ingredientsField.value.trim();
-  const productName = document.getElementById('productName').value.trim();
-  const category = document.getElementById('productType').value;
-  const output = document.getElementById('output');
+  const productName = productNameInput.value.trim();
+  const productType = productTypeInput.value;
+  const ingredients = ingredientsInput.value.trim();
 
   let hasError = false;
 
@@ -75,13 +76,13 @@ analyzeButton.addEventListener('click', async () => {
     hasError = true;
   }
   
-  if (!category) {
+  if (!productType) {
     productTypeError.textContent = 'Please select a product type';
     productTypeError.classList.add('visible');
     hasError = true;
   }
   
-  if (!content) {
+  if (!ingredients) {
     ingredientsError.textContent = 'Please enter the ingredients list';
     ingredientsError.classList.add('visible');
     hasError = true;
@@ -96,21 +97,17 @@ analyzeButton.addEventListener('click', async () => {
   restartIcon.style.display = 'none';
 
   try {
-    // Send input to backend
     const response = await fetch('/analyze', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ content, category })
+      headers: {'Content-Type': 'application/json' },
+      body: JSON.stringify({ content: ingredients, category: productType })
     });
 
-    // Get analysis result and show it
     const data = await response.json();
 
     console.log(data.analysis)
     const responseData = JSON.parse(data.analysis);
-    const newSearch = new Search(productName, category, content, responseData)
+    const newSearch = new Search(productName, productType, ingredients, responseData);
     addToHistoryList(newSearch);
     
     output.innerHTML = newSearch.responseToHTML() || 'No response';
@@ -121,15 +118,19 @@ analyzeButton.addEventListener('click', async () => {
     analyzeButton.classList.add('reset');
     buttonText.textContent = 'Analyze Another Product';
     restartIcon.style.display = 'inline-block';
+    analyzeButton.classList.add('reset', 'float-pulse');
 
     resetIngredientsField();
-    
+
+    productNameInput.disabled = true;
+    productTypeInput.disabled = true;
+    ingredientsInput.disabled = true;
+    toggle.style.pointerEvents = 'none';
+
     } catch (error) {
       // Show error message if something goes wrong
       console.error('Error:', error);                        
       output.textContent = 'Something went wrong. Please try again.'; 
-    } finally {
-      // Reset button
       analyzeButton.disabled = false;
       analyzeButton.classList.remove('analyzing');
       buttonText.textContent = 'Analyze Ingredients';
@@ -137,44 +138,47 @@ analyzeButton.addEventListener('click', async () => {
     }
 });
 
+// Reset form and button
 function resetForm() {
-  document.getElementById('productName').value = '';
-  document.getElementById('productType').value = '';
-  ingredientsField.value = '';
-  document.getElementById('output').textContent = '';
-  ingredientsField.style.height = '80px';
+  productNameInput.disabled = false;
+  productTypeInput.disabled = false;
+  ingredientsInput.disabled = false;
+  toggle.style.pointerEvents = 'auto';
 
-  if (toggle) {
-    toggle.textContent = 'Select a category';
-    toggle.style.color = '#9ca3af';
-  }
+  productNameInput.value = '';
+  productTypeInput.value = '';
+  ingredientsInput.value = '';
+  output.textContent = '';
+  ingredientsInput.style.height = '80px';
+
+  toggle.textContent = 'Select a category';
+  toggle.style.color = '#9ca3af';
 
   analysisCompleted = false;
+  
   analyzeButton.classList.remove('reset');
   buttonText.textContent = 'Analyze Ingredients';
   restartIcon.style.display = 'none';
+  analyzeButton.classList.remove('reset', 'float-pulse');
   analyzeButton.disabled = false;
 }
 
-// Toggle dropdown visibility
+// Dropdown toggle and selection
 toggle.addEventListener('click', () => {
   menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
 });
 
-// Handle category selection
 menu.querySelectorAll('li').forEach((item) => {
   item.addEventListener('click', () => {
     const value = item.getAttribute('data-value');
     const label = item.querySelector('strong').textContent;
-
-    hiddenInput.value = value;
+    productTypeInput.value = value;
     toggle.textContent = label;
     toggle.style.color = '#111827';
     menu.style.display = 'none';
   });
 });
 
-// Hide dropdown when clicking outside
 document.addEventListener('click', (e) => {
   if (!e.target.closest('.dropdown')) {
     menu.style.display = 'none';
@@ -182,54 +186,44 @@ document.addEventListener('click', (e) => {
 });
 
 // Auto-grow the ingredients text field while typing
-ingredientsField.addEventListener('input', () => {
-  ingredientsField.style.height = 'auto';
-  ingredientsField.style.height = Math.min(ingredientsField.scrollHeight) + 'px';
+ingredientsInput.addEventListener('input', () => {
+  ingredientsInput.style.height = 'auto';
+  ingredientsInput.style.height = Math.min(ingredientsInput.scrollHeight) + 'px';
 });
-
 
 // Reset ingredients text field height
 function resetIngredientsField() {
-  ingredientsField.style.height = '80px';
+  ingredientsInput.style.height = '80px';
 }
 
+// Add result to history
 function addToHistoryList(search) {
   const list = document.getElementById("history");
   const newItem = document.createElement("button");
   newItem.className = "history-item";
   newItem.type = "button";
-
   newItem.onclick = () => handleClick(search);
-
-
   newItem.innerHTML = search.summaryToHTML();
-
   list.insertBefore(newItem, list.firstChild);
 }
 
+// Load previous result from history
 function handleClick(search) {
-  const hiddenInput = document.getElementById('productType');
-  const dropdownToggle = document.getElementById('dropdown-toggle');
+  productTypeInput.value = search.category;
+
   const dropdownItems = document.querySelectorAll('#dropdown-menu li');
-
-  hiddenInput.value = search.category;
-
   const selectedItem = [...dropdownItems].find(
     item => item.dataset.value === search.category
   );
 
-  dropdownToggle.textContent = selectedItem.querySelector('strong').textContent;
+  toggle.textContent = selectedItem.querySelector('strong').textContent;
 
   dropdownItems.forEach(li => li.classList.remove('active'));
   selectedItem.classList.add('active');
 
-  const ingredientsInput = document.getElementById('ingredients');
-  const productNameInput = document.getElementById('productName');
-  const output = document.getElementById('output');
-
   if (ingredientsInput) ingredientsInput.value = search.input;
   if (productNameInput) productNameInput.value = search.productName;
   if (output) output.innerHTML = search.responseToHTML();
-  
 }
+
 
