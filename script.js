@@ -115,12 +115,7 @@ analyzeButton.addEventListener('click', async () => {
     
     output.innerHTML = newSearch.responseToHTML() || 'No response';
 
-    analysisCompleted = true;
-    analyzeButton.disabled = false;
-    analyzeButton.classList.remove('analyzing');
-    analyzeButton.classList.add('reset');
-    buttonText.textContent = 'Analyze Another Product';
-    restartIcon.style.display = 'inline-block';
+
 
     resetIngredientsField();
     
@@ -130,10 +125,12 @@ analyzeButton.addEventListener('click', async () => {
       output.textContent = 'Something went wrong. Please try again.'; 
     } finally {
       // Reset button
+      analysisCompleted = true;
       analyzeButton.disabled = false;
       analyzeButton.classList.remove('analyzing');
-      buttonText.textContent = 'Analyze Ingredients';
-      restartIcon.style.display = 'none';
+      analyzeButton.classList.add('reset');
+      buttonText.textContent = 'Analyze Another Product';
+      restartIcon.style.display = 'inline-block';
     }
 });
 
