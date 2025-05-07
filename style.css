@@ -1,17 +1,164 @@
 /* 
-  This file contains the visual design of the UI, including layout, font, colors, 
-  form styling, buttons, and interactive elements such as the dropdown.
-  It also defines the structure and appearance of the analyze panel (left) and the history panel (right).
+  This file contains styles for the UI. 
+  It covers both the start page and the analyzing page.
 */
 
-/* Reset margins, paddings and box-sizing */
+/* === Styles for the start page === */
+
+/* Page background and base font */
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-image: repeating-linear-gradient(
+    180deg,
+    hsl(260, 80%, 92%) 0%,
+    hsl(160, 60%, 88%) 50%,
+    hsl(260, 80%, 92%) 100%
+  );
+  background-size: 100% 900px;
+  height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Main container for start page */
+.start-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  animation: fadeIn 1s ease;
+  padding: 80px 20px 0;
+}
+
+/* Logo container that holds icon and text */
+.start-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 30px;
+  margin-top: -40px;
+}
+
+/* Logo icon */
+.start-logo-icon {
+  background: linear-gradient(135deg, hsl(260, 80%, 70%), hsl(160, 60%, 65%));
+  width: 68px;
+  height: 68px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+/* Text inside the icon box */
+.start-logo-icon span {
+  color: white;
+  font-weight: 700;
+  font-size: 26px;
+}
+
+/* Logo text beside the icon */
+.start-logo-text {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(135deg, hsl(260, 80%, 70%), hsl(160, 60%, 65%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  margin: 0;
+}
+
+/* Larger headline */
+.headline {
+  font-size: 44px;
+  font-weight: 800;
+  background: linear-gradient(135deg, hsl(260, 80%, 70%), hsl(160, 60%, 65%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  margin-top: 40px; 
+  margin-bottom: 16px; 
+  animation: fadeIn 1s ease;
+}
+
+/* Smaller subheadline */
+.subheadline {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 64px; 
+  max-width: 500px;
+}
+
+/* Start button */
+.start-button {
+  background: linear-gradient(135deg, hsl(260, 80%, 70%), hsl(160, 60%, 65%));
+  color: white;
+  padding: 16px 32px;
+  font-size: 20px;
+  font-weight: 500;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: filter 0.2s ease, transform 0.1s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* Arrow icon inside the button */
+.arrow-icon {
+  stroke: white;
+  width: 20px;
+  height: 20px;
+}
+
+/* Button hover effect */
+.start-button:hover {
+  filter: brightness(1.08); 
+  transform: translateY(-1px); 
+}
+
+/* Button click effect */
+.start-button:active {
+  transform: translateY(1px);
+  filter: brightness(0.96);
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+
+
+/* === Styles for the analyze page === */
+
+/* Reset spacing and layout */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* Sets font and background for the entire page */
+/* Background and font */
 body {
   font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   background-image: repeating-linear-gradient(
@@ -24,23 +171,64 @@ body {
   background-repeat: repeat;
   margin: 0;
   padding: 40px 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Logo in top left corner */
+.floating-logo {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 1000;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Logo icon box */
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, hsl(160, 60%, 65%), hsl(260, 80%, 70%));
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Logo text */
+.logo-title {
+  font-size: 24px;
+  font-weight: 700;
+  background: linear-gradient(135deg, hsl(260, 80%, 70%), hsl(160, 60%, 65%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-family: 'Inter', sans-serif;
 }
   
-/* Main container for left and right panels */
+/* Main container both the analyze and the history sections */
 .container {
   display: flex;
   flex-wrap: wrap; 
   width: 90%;
   max-width: 1200px;
+  margin: 40px auto 0 auto; 
   background-color: #ffffff;
   border-radius: 20px;
-  overflow: hidden;
   box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-  margin: 0 auto; 
+  overflow: hidden;
 }
 
-/* Left panel: input and output fields */
-.left-panel {
+/* Left side: analyze section */
+.analyze-section {
   flex: 2;
   background-color: #f7fbff;
   padding: 30px;
@@ -48,24 +236,15 @@ body {
   flex-direction: column;
 }
 
-/* In-check title in left panel */
-.left-panel h1 {
-  font-size: 32px;
-  color: #111827;
-  margin-bottom: 10px;
-
-}
-
-/* Form field labels */
-.left-panel label {
+/* Labels above input fields */
+.analyze-section label {
   font-size: 16px;
   color: #111827;
   font-weight: 500;
-  margin-top: 10px;
-  margin-bottom: 6px;
+  margin: 2px 0 4px;
 }
 
-/* Style for all form fields */
+/* All input fields */
 .form-field {
   width: 100%;
   padding: 14px 16px;
@@ -77,23 +256,21 @@ body {
   background-color: hsla(168, 60%, 90%, 0.5); 
   color: #111827;
   appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
   box-sizing: border-box;
   backdrop-filter: blur(2px); 
 }
 
-/* Highlight form fields on focus */
+/* Input fields focus effect */
 .form-field:focus {
   outline: none;
   border: 1px solid hsl(260, 80%, 80%); 
   box-shadow: 0 0 0 2px hsla(260, 80%, 70%, 0.25); 
 }
 
-/* Specific style for the ingredients input form field */
+/* Ingredients textarea */
 .ingredients-input {
-  min-height: 80px; 
-  max-height: 150px; 
+  min-height: 100px; 
+  max-height: 180px; 
   resize: none;
   overflow-y: auto;
   transition: height 0.2s ease;
@@ -106,14 +283,13 @@ body {
   opacity: 1; 
 }
 
-/* Dropdown */
+/* Dropdown wrapper */
 .dropdown {
   position: relative;
-  font-family: 'Inter', sans-serif;
   margin-bottom: 1px;
 }
 
-/* Dropdown visible toggle area */
+/* Dropdown toggle */
 .dropdown-toggle {
   background-color: hsla(168, 60%, 90%, 0.5);
   padding: 14px 16px;
@@ -124,14 +300,14 @@ body {
   font-size: 16px;
 }
 
-/* Dropdown toggle focus highlight */
+/* Toggle focus effect */
 .dropdown-toggle:focus {
   outline: none;
   border: 1px solid hsl(260, 80%, 80%);
   box-shadow: 0 0 0 2px hsla(260, 80%, 70%, 0.25);
 }
 
-/* Dropdown toggle focus highlight */
+/* Dropdown menu */
 .dropdown-menu {
   position: absolute;
   top: 100%;
@@ -147,18 +323,18 @@ body {
   display: none;
 }
 
-/* Hover effect for dropdown items */
-.dropdown-menu li:hover {
-  background-color: hsl(160, 60%, 80%);
-}
-
-/* Each item in the dropdown list */
+/* Dropdown item */
 .dropdown-menu li {
   padding: 6px 12px;
   cursor: pointer;
   white-space: nowrap;
   text-overflow: ellipsis;
   overflow: hidden;
+}
+
+/* Hover on item effect */
+.dropdown-menu li:hover {
+  background-color: hsl(160, 60%, 80%);
 }
 
 /* Category title in dropdown */
@@ -169,7 +345,7 @@ body {
   line-height: 1.2;
 }
 
-/* Example product text in dropdown */
+/* Example product in dropdown */
 .dropdown-menu li span {
   color: #6b7280;
   font-size: 13px;
@@ -178,18 +354,18 @@ body {
   display: inline-block;
 }
 
+/* Error message under input fields */
 .error-message {
   color: hsl(0, 60%, 50%);
   font-size: 14px;
   font-weight: 500;
+  margin: 4px 0 6px;
   min-height: 18px;
-  margin-top: 4px;
-  margin-bottom: 6px;
   opacity: 0;
   transition: opacity 0.3s ease;
-  height: auto;
 }
 
+/* Show error message */
 .error-message.visible {
   opacity: 1;
 }
@@ -204,7 +380,7 @@ body {
     font-size: 16px;
     font-weight: 500;
     cursor: pointer;
-    margin-top: 20px;
+    margin-top: 6px;
     transition: filter 0.2s ease, transform 0.1s ease;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     display: flex;
@@ -231,7 +407,7 @@ body {
   opacity: 0.7;
 }
 
-/* Style for the restart icon */
+/* Restart icon */
 .restart-icon {
   display: none;
   width: 18px;
@@ -239,12 +415,29 @@ body {
   stroke: white;
 }
 
-/* Show the restart icon in reset mode */
+/* Show restart icon in reset mode */
 #analyzeButton.reset .restart-icon {
   display: inline;
 }
 
-/* Spinner inside the button */
+/* Floating animation */
+.float-pulse {
+  animation: floatAttention 2.4s ease-in-out infinite;
+}
+
+@keyframes floatAttention {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Spinner inside analyze button */
 .analyzing::after {
   content: "";
   display: inline-block;
@@ -265,14 +458,14 @@ body {
 
 }
 
-/* Make sure output box has space even before text is shown */
+/* Minimum height when output is empty */
 .output:empty {
-  min-height: 80px;
+  min-height: 100px;
 }
 
 /* Output box */
 .output {
-  margin-top: 20px;
+  margin-top: 34px;
   background-color: hsla(260, 80%, 90%, 0.7); 
   padding: 20px;
   border-radius: 12px;
@@ -284,8 +477,8 @@ body {
   backdrop-filter: blur(3px); 
 }
 
-/* Right panel: history list */
-.right-panel {
+/* Right side: history section */
+.history-section {
   flex: 1;
   background-color: #f7fbff;
   padding: 30px;
@@ -293,23 +486,23 @@ body {
   overflow-y: auto;
 }
 
-/* History title in right panel */
-.right-panel h2 {
+/* History title */
+.history-section h2 {
   font-size: 24px;
   color: #111827;
   margin-bottom: 20px;
 }
 
-/* Layout for history list */
+/* History list layout */
 .history-list {
   display: flex;
   flex-direction: column;
   gap: 15px;
 }
 
-/* Each item in history list */
+/* History list item */
 .history-item {
-  background-color: #dbeafe;
+  background-color: hsla(260, 80%, 90%); 
   padding: 12px;
   border-radius: 10px;
   font-size: 14px;
@@ -317,3 +510,18 @@ body {
   cursor: pointer;
 }
 
+/* Fade-in effect for analyze page */
+.fade-in {
+  animation: fadeInAnalyze 0.5s ease both;
+}
+
+@keyframes fadeInAnalyze {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
