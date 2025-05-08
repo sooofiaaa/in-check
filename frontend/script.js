@@ -20,21 +20,15 @@ const productTypeInput = document.getElementById('productType');
 const ingredientsInput = document.getElementById('ingredients');
 const output = document.getElementById('output');
 
-
-
 const Status = {
   NOT_STARTED: 'NOT_STARTED',
   IN_PROGRESS: 'IN_PROGRESS',
   COMPLETED: 'COMPLETED'
 };
 
-
 let currentStatus = Status.NOT_STARTED;
 
-
-
 // Error messages
-
 const productNameError = document.getElementById('productNameError');
 const productTypeError = document.getElementById('productTypeError');
 const ingredientsError = document.getElementById('ingredientsError');
@@ -81,7 +75,6 @@ analyzeButton.addEventListener('click', async () => {
   const productType = productTypeInput.value;
   const ingredients = ingredientsInput.value.trim();
 
-
   let hasError = false;
 
   if (!productName) {
@@ -126,7 +119,6 @@ analyzeButton.addEventListener('click', async () => {
     
     output.innerHTML = newSearch.responseToHTML() || 'No response';
 
-
     currentStatus = Status.COMPLETED;
     analyzeButton.disabled = false;
     analyzeButton.classList.remove('analyzing');
@@ -134,7 +126,6 @@ analyzeButton.addEventListener('click', async () => {
     buttonText.textContent = 'Analyze Another Product';
     restartIcon.style.display = 'inline-block';
     analyzeButton.classList.add('reset', 'float-pulse');
-
 
     resetIngredientsField();
 

@@ -12,10 +12,11 @@ const path = require('path');
 const app = express();
 const port = process.env.PORT || 3000;
 
-app.use(express.static(path.join(__dirname)));
+app.use(express.static(path.join(__dirname, '../frontend')));
 
 const fs = require('fs');
 const prompt = fs.readFileSync(path.join(__dirname, 'prompt.txt'), 'utf-8');
+
 // GPT-client
 const openai = new OpenAI({
     apiKey: process.env.OPENAI_API_KEY
