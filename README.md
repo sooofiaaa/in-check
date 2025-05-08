@@ -1,12 +1,24 @@
 # in-check 
 
-This project is a ChatGPT-wrapper that will be used to analyze ingredients in cosmetic products and provide personalized insights. Users can input ingredient lists and receive information about the ingredients, which can help them determine whether the products are suitable for their skin type or contain potential allergens. Each analysis also includes ratings of the product on a scale from 1–5 in categories such as toxicity, how acne-prone it is, and how allergenic it is. The goal is to make it easier to navigate and understand cosmetic products and their ingredients based on individual needs. The GPT-wrapper utilizes the OpenAI API, and includes an intuitive graphical user interface.
+This project is a **ChatGPT-wrapper** that analyzes ingredients in cosmetic products and provides clear, structured explanations. Users enter a product's **name** and **type**, and paste in its **ingredients**. Based on that input, they receive clear explanations for each ingredient, along with an overall rating from 1–5 in three key categories: **toxicity**, **acne-causing potential**, and **allergenic risk**. The goal is to make it easier to navigate and understand cosmetic products and their ingredients, so users can better assess which products may suit their individual needs.
+
+The backend is powered by a **Node.js server** and connects to the **OpenAI API** to generate customized analyses.
+
+The project also includes an intuitive **graphical user interface**, including a **history function** that lets users view previous analyses.
+
+The codebase is organized into two main folders:
+- `backend` – contains the server logic and GPT integration
+- `frontend` – handles the user interface
+
+The **Node server** and the **connection to GPT** via the OpenAI API are implemented in `backend/server.js`.
+
+The **custom prompt** used for the GPT analysis is located in `backend/prompt.txt`.
 
 ---
 
 ## 🚀 Getting Started
 
-To run this project locally, you will need to install Node.js and have access to the repository via SSH.
+To run this project locally, you need to have **Node.js installed** and your own **OpenAI API key**.
 
 Follow the instructions below to install dependencies, set up your API key, and start the server.
 
@@ -61,7 +73,11 @@ Still in your terminal, install all required Node.js dependencies:
 
 **1. Start the server**
 
-In your terminal, start the server by running:
+In your terminal, navigate to the `backend` folder:
+
+```cd backend```
+
+Then start the server by running:
 
 ```node server.js```
 
@@ -71,20 +87,23 @@ If everything is working correctly, you should see a message like:
 
 **2. Explore the interface**
 
-- Open your browser and go to:  
+Open your browser and go to:  
 
 ```http://localhost:3000```
 
-- Here you can:
-  - Enter a product name
-  - Select a product type from the dropdown
-  - Paste the list of ingredients
-  - Click **Analyze** to get a detailed ingredient breakdown and ratings!
+You’ll land on the start page. From there, proceed to the analysis page where you can:
+- Enter a product name
+- Select a suitable product type from the dropdown
+- Paste the product's full ingredient list
+- Click **Analyze** to start the analysis and get explanations and ratings
+
+On the right-hand side, you’ll also find a history panel where you can revisit previously analyzed products. 
 
 ---
 
 ## 🖥️ Technologies Used
 
+These are the main tools and libraries used in the project:
 - Node.js
 - Express.js
 - OpenAI API
