@@ -1,29 +1,43 @@
+/*
+  This file sets up the backend server and handles GPT-based analysis:
+  - Loads and shows the frontend
+  - Reads the custom prompt from prompt.txt
+  - Sends user input to GPT and returns the response
+*/
+
 const express = require('express');
 const cors = require('cors');
 const bodyParser = require('body-parser');
 
 require('dotenv').config(); 
 
-
-
 const { OpenAI } = require('openai'); // GPT-client
 const path = require('path');
+const fs = require('fs');
 
 const app = express();
 const port = process.env.PORT || 3000;
 
+// Show the frontend in browser
 app.use(express.static(path.join(__dirname)));
 
-const fs = require('fs');
+// Load prompt from prompt.txt
 const prompt = fs.readFileSync(path.join(__dirname, 'prompt.txt'), 'utf-8');
-// GPT-client
+
+// Initialize OpenAI client with API key from .env
 const openai = new OpenAI({
     apiKey: process.env.OPENAI_API_KEY
-  });
+});
 
 app.use(cors());
 app.use(bodyParser.json());
 
+/*
+  Handle incoming input:
+  - Expects content (ingredient list) and category (product type)
+  - Sends formatted prompt to GPT
+  - Returns the analysis as JSON
+*/
 app.post('/analyze', async (req, res) => {
     const { content, category } = req.body;
     console.log("req.body:", req.body);
@@ -50,8 +64,8 @@ app.post('/analyze', async (req, res) => {
     }
 });
   
-  
+// Start the server
 app.listen(port, () => {
     console.log(`🚀 Server is on http://localhost:${port}`);
-  });
+});
   

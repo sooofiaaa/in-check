@@ -1,3 +1,9 @@
+/*
+  This file defines the Search class:
+  - Represents a single product analysis (input + GPT result)
+  - Formats the result as HTML for display in the interface
+*/
+
 export class Search{
 constructor(productName, category, input, data){
     this.productName = productName;
