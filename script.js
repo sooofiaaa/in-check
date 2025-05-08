@@ -17,7 +17,16 @@ const menu = document.getElementById('dropdown-menu');
 const hiddenInput = document.getElementById('productType');
 
 
-let analysisCompleted = false;
+
+const Status = {
+  NOT_STARTED: 'NOT_STARTED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  COMPLETED: 'COMPLETED'
+};
+
+
+let currentStatus = Status.NOT_STARTED;
+
 
 // References to error message containers
 const productNameError = document.getElementById('productNameError');
@@ -57,10 +66,12 @@ function clearErrors() {
 
 // Handle analyze button click
 analyzeButton.addEventListener('click', async () => {
-  if (analysisCompleted) {
+  if (currentStatus==Status.COMPLETED) {
     resetForm();
     return;
   }
+
+  currentStatus = Status.IN_PROGRESS;
 
   const content = ingredientsField.value.trim();
   const productName = document.getElementById('productName').value.trim();
@@ -125,7 +136,7 @@ analyzeButton.addEventListener('click', async () => {
       output.textContent = 'Something went wrong. Please try again.'; 
     } finally {
       // Reset button
-      analysisCompleted = true;
+      currentStatus = Status.COMPLETED;
       analyzeButton.disabled = false;
       analyzeButton.classList.remove('analyzing');
       analyzeButton.classList.add('reset');
@@ -146,7 +157,7 @@ function resetForm() {
     toggle.style.color = '#9ca3af';
   }
 
-  analysisCompleted = false;
+  currentStatus = Status.NOT_STARTED;
   analyzeButton.classList.remove('reset');
   buttonText.textContent = 'Analyze Ingredients';
   restartIcon.style.display = 'none';
@@ -205,6 +216,9 @@ function addToHistoryList(search) {
 }
 
 function handleClick(search) {
+  if(currentStatus == Status.IN_PROGRESS){ 
+    return;}
+  else{
   const hiddenInput = document.getElementById('productType');
   const dropdownToggle = document.getElementById('dropdown-toggle');
   const dropdownItems = document.querySelectorAll('#dropdown-menu li');
@@ -228,5 +242,6 @@ function handleClick(search) {
   if (productNameInput) productNameInput.value = search.productName;
   if (output) output.innerHTML = search.responseToHTML();
   
+  }
 }
 
