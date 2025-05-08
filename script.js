@@ -21,12 +21,23 @@ const ingredientsInput = document.getElementById('ingredients');
 const output = document.getElementById('output');
 
 
+
+const Status = {
+  NOT_STARTED: 'NOT_STARTED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  COMPLETED: 'COMPLETED'
+};
+
+
+let currentStatus = Status.NOT_STARTED;
+
+
+
 // Error messages
+
 const productNameError = document.getElementById('productNameError');
 const productTypeError = document.getElementById('productTypeError');
 const ingredientsError = document.getElementById('ingredientsError');
-
-let analysisCompleted = false;
 
 // Clear error messages on input
 document.getElementById('productName').addEventListener('input', () => {
@@ -59,14 +70,17 @@ function clearErrors() {
 
 // Handle analyze button click
 analyzeButton.addEventListener('click', async () => {
-  if (analysisCompleted) {
+  if (currentStatus==Status.COMPLETED) {
     resetForm();
     return;
   }
 
+  currentStatus = Status.IN_PROGRESS;
+
   const productName = productNameInput.value.trim();
   const productType = productTypeInput.value;
   const ingredients = ingredientsInput.value.trim();
+
 
   let hasError = false;
 
@@ -112,13 +126,15 @@ analyzeButton.addEventListener('click', async () => {
     
     output.innerHTML = newSearch.responseToHTML() || 'No response';
 
-    analysisCompleted = true;
+
+    currentStatus = Status.COMPLETED;
     analyzeButton.disabled = false;
     analyzeButton.classList.remove('analyzing');
     analyzeButton.classList.add('reset');
     buttonText.textContent = 'Analyze Another Product';
     restartIcon.style.display = 'inline-block';
     analyzeButton.classList.add('reset', 'float-pulse');
+
 
     resetIngredientsField();
 
@@ -133,8 +149,9 @@ analyzeButton.addEventListener('click', async () => {
       output.textContent = 'Something went wrong. Please try again.'; 
       analyzeButton.disabled = false;
       analyzeButton.classList.remove('analyzing');
-      buttonText.textContent = 'Analyze Ingredients';
-      restartIcon.style.display = 'none';
+      analyzeButton.classList.add('reset');
+      buttonText.textContent = 'Analyze Another Product';
+      restartIcon.style.display = 'inline-block';
     }
 });
 
@@ -154,8 +171,8 @@ function resetForm() {
   toggle.textContent = 'Select a category';
   toggle.style.color = '#9ca3af';
 
-  analysisCompleted = false;
-  
+  currentStatus = Status.NOT_STARTED;
+
   analyzeButton.classList.remove('reset');
   buttonText.textContent = 'Analyze Ingredients';
   restartIcon.style.display = 'none';
@@ -209,9 +226,16 @@ function addToHistoryList(search) {
 
 // Load previous result from history
 function handleClick(search) {
-  productTypeInput.value = search.category;
 
+  if(currentStatus == Status.IN_PROGRESS){ 
+    return;}
+  else{
+  const hiddenInput = document.getElementById('productType');
+  const dropdownToggle = document.getElementById('dropdown-toggle');
   const dropdownItems = document.querySelectorAll('#dropdown-menu li');
+
+  hiddenInput.value = search.category;
+
   const selectedItem = [...dropdownItems].find(
     item => item.dataset.value === search.category
   );
@@ -224,6 +248,8 @@ function handleClick(search) {
   if (ingredientsInput) ingredientsInput.value = search.input;
   if (productNameInput) productNameInput.value = search.productName;
   if (output) output.innerHTML = search.responseToHTML();
+  }
+
 }
 
 
