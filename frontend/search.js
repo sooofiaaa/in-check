@@ -5,13 +5,23 @@
 */
 
 export class Search{
-constructor(productName, category, input, data){
+
+  /**Each search will have a:
+  - productName (written by user) 
+  - category (type of product chosen by user)
+  - ingredientList (ingredient list submitted by user) 
+  - data (response given by GPT)
+  */
+constructor(productName, category, ingredientList, data){
     this.productName = productName;
     this.category = category;
-    this.input = input;
+    this.ingredientList = ingredientList;
     this.data = data;
 }
 
+// Converts product summary data into an HTML-formatted string.
+// Includes the product name and ratings for toxicity, acne, and allergenicity.
+// Output is structured for embedding in HTML.
 summaryToHTML(){
     return `
     <strong>${this.productName}</strong><br>
@@ -21,6 +31,8 @@ summaryToHTML(){
     `;
 }
 
+// Converts product all data into an HTML-formatted string.
+// Output is structured for embedding in HTML.
 responseToHTML(){
     const ingHTML = this.data.ingredients.map(ing => `
       <li>
