@@ -15,9 +15,9 @@ constructor(productName, category, input, data){
 summaryToHTML(){
     return `
     <strong>${this.productName}</strong><br>
-    <p>${this.data.summary.toxicity_rating}<br>
-    ${this.data.summary.acne_rating}<br>
-    ${this.data.summary.allergenic_rating}</p>
+    <p>${this.data.summary.toxicity_rating.score}<br>
+    ${this.data.summary.acne_rating.score}<br>
+    ${this.data.summary.allergenic_rating.score}</p>
     `;
 }
 
@@ -33,9 +33,9 @@ responseToHTML(){
       <h2>Ingredient Analysis</h2>
       <ul>${ingHTML}</ul>
       <h3>Overall Ratings</h3>
-      <p>${this.data.summary.toxicity_rating}<br>
-      ${this.data.summary.acne_rating}<br>
-      ${this.data.summary.allergenic_rating}</p>
+      <p><strong>${this.data.summary.toxicity_rating.score}</strong> - ${this.data.summary.toxicity_rating.explanation}<br>
+      <strong>${this.data.summary.acne_rating.score}</strong> - ${this.data.summary.acne_rating.explanation}<br>
+      <strong>${this.data.summary.allergenic_rating.score}</strong> - ${this.data.summary.allergenic_rating.explanation}</p>
     `;
 }
 }
