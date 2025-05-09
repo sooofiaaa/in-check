@@ -20,13 +20,14 @@ const productTypeInput = document.getElementById('productType');
 const ingredientsInput = document.getElementById('ingredients');
 const output = document.getElementById('output');
 
+
 const Status = {
   NOT_STARTED: 'NOT_STARTED',
   IN_PROGRESS: 'IN_PROGRESS',
   COMPLETED: 'COMPLETED'
 };
 
-let currentStatus = Status.NOT_STARTED;
+let currentStatus = Status.NOT_STARTED; //keeps track off current status
 
 // Error messages
 const productNameError = document.getElementById('productNameError');
@@ -204,7 +205,7 @@ function resetIngredientsField() {
   ingredientsInput.style.height = '80px';
 }
 
-// Add result to history
+// Add result to history (Product name and rating is shown)
 function addToHistoryList(search) {
   const list = document.getElementById("history");
   const newItem = document.createElement("button");
@@ -217,10 +218,10 @@ function addToHistoryList(search) {
 
 // Load previous result from history
 function handleClick(search) {
-
+  //User should not be able to check out history while analysis is in progress
   if(currentStatus == Status.IN_PROGRESS){ 
-    return;}
-  else{
+    return;
+  }
   const hiddenInput = document.getElementById('productType');
   const dropdownToggle = document.getElementById('dropdown-toggle');
   const dropdownItems = document.querySelectorAll('#dropdown-menu li');
@@ -236,10 +237,9 @@ function handleClick(search) {
   dropdownItems.forEach(li => li.classList.remove('active'));
   selectedItem.classList.add('active');
 
-  if (ingredientsInput) ingredientsInput.value = search.input;
+  if (ingredientsInput) ingredientsInput.value = search.ingredientList;
   if (productNameInput) productNameInput.value = search.productName;
   if (output) output.innerHTML = search.responseToHTML();
-  }
 
 }
 
